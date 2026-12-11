@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Gooseverse Field Codex · Moon Cabin Collective</title>
+  <meta name="description" content="A living field codex of themes, moods and imagery drawn from the Goose song catalog, kept by Moon Cabin Collective for original artwork. Rooted in Nature, Driven by Sound." />
+  <meta name="theme-color" content="#F2EDE1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="The Gooseverse Field Codex" />
+  <meta property="og:description" content="A living index of themes, moods and imagery from the Goose song catalog. Rooted in Nature, Driven by Sound." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2315130F'/%3E%3Cpath d='M40 12a22 22 0 1 0 0 40a18 18 0 1 1 0-40z' fill='%23C9A227'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="assets/codex-polish.css" />
+  <script>
+    /* Set the theme before first paint so night mode never flashes light. */
+    (function () {
+      try {
+        var saved = localStorage.getItem('mcc-codex:theme');
+        var night = saved ? saved === 'night' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', night ? 'night' : 'day');
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'day'); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="mcc-skip" href="#codex-mount">Skip to the codex</a>
+
+  <nav class="mcc-masthead" aria-label="Moon Cabin Collective">
+    <a class="mcc-brand" href="https://mooncabincollective.com/">
+      <svg class="mcc-moon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M40 12a22 22 0 1 0 0 40a18 18 0 1 1 0-40z" />
+      </svg>
+      <span>Moon Cabin Collective</span>
+    </a>
+    <span class="mcc-motto">Rooted in Nature, Driven by Sound</span>
+    <span class="mcc-controls">
+      <button type="button" class="mcc-btn" id="mcc-theme-toggle" aria-pressed="false">Night cabin</button>
+      <button type="button" class="mcc-btn" id="mcc-edit-toggle" aria-pressed="false" title="Edits stay in this browser only">Edit mode</button>
+    </span>
+  </nav>
+
+  <main id="codex-mount" tabindex="-1">
+    <div class="mcc-loading" role="status">
+      <span class="mcc-loading-moon" aria-hidden="true"></span>
+      Tuning up the codex…
+    </div>
+  </main>
+
+  <noscript>
+    <p class="mcc-noscript">The codex needs JavaScript to open its pages. You can also read the raw build at <a href="codex/current.html">codex/current.html</a>.</p>
+  </noscript>
+
+  <footer class="mcc-footer">
+    <p>
+      Kept by <a href="https://mooncabincollective.com/">Moon Cabin Collective</a>.
+      Themes and imagery are paraphrased for original art; no lyrics are stored here.
+    </p>
+    <p class="mcc-footer-small" id="mcc-edit-note" hidden>
+      Edit mode: changes you make save only in this browser.
+      <button type="button" class="mcc-linkbtn" id="mcc-reset-local">Clear my local edits</button>
+    </p>
+  </footer>
+
+  <button type="button" class="mcc-top" id="mcc-top" aria-label="Back to top" hidden>↑</button>
+
+  <script src="assets/codex-shell.js"></script>
+</body>
+</html>

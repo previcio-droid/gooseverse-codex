@@ -1,0 +1,242 @@
+/*
+ * Moon Cabin Collective · Gooseverse Field Codex polish
+ * Sits on top of whatever build is in codex/current.html.
+ * Keeps the build's field-journal palette (paper, ink, brass, moss,
+ * oxblood, leather) and adds a night-cabin theme, a little tie-dye glow,
+ * calmer mobile layout and clearer focus states.
+ */
+
+/* ---------- Palette ---------- */
+:root {
+  --mcc-ink: #0F0E0C;
+  --mcc-paper: #F2EDE1;
+  --mcc-paper-dim: #E8E1D2;
+  --mcc-brass: #C9A227;
+  --mcc-moss: #3A5A4A;
+  --mcc-oxblood: #8B2E2E;
+  --mcc-leather: #6B4226;
+  --mcc-dusk: #5B4A7A;
+  --mcc-line: rgba(15,14,12,0.14);
+  --mcc-soft: rgba(15,14,12,0.66);
+  --mcc-field: #FFFFFF;
+  --mcc-card: rgba(255,255,255,0.45);
+  color-scheme: light;
+}
+html[data-theme="night"] {
+  --mcc-ink: #ECE5D4;
+  --mcc-paper: #15130F;
+  --mcc-paper-dim: #1E1B16;
+  --mcc-brass: #D9B441;
+  --mcc-moss: #7FAE95;
+  --mcc-oxblood: #D9776F;
+  --mcc-leather: #C79A72;
+  --mcc-dusk: #A895D1;
+  --mcc-line: rgba(236,229,212,0.16);
+  --mcc-soft: rgba(236,229,212,0.72);
+  --mcc-field: #221F19;
+  --mcc-card: rgba(236,229,212,0.04);
+  color-scheme: dark;
+}
+
+html { background: var(--mcc-paper); scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--mcc-paper);
+  color: var(--mcc-ink);
+  font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Hand the palette to the build. */
+#gooseverse-root {
+  --ink: var(--mcc-ink);
+  --paper: var(--mcc-paper);
+  --paper-dim: var(--mcc-paper-dim);
+  --brass: var(--mcc-brass);
+  --leather: var(--mcc-leather);
+  --moss: var(--mcc-moss);
+  --oxblood: var(--mcc-oxblood);
+  --line: var(--mcc-line);
+  min-height: 0 !important;
+}
+
+/* ---------- Skip link and screen-reader text ---------- */
+.mcc-skip {
+  position: absolute; left: 12px; top: -48px; z-index: 200;
+  background: var(--mcc-ink); color: var(--mcc-paper);
+  padding: 8px 14px; border-radius: 3px; font-size: 14px; text-decoration: none;
+}
+.mcc-skip:focus { top: 10px; }
+.mcc-sr {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0;
+}
+
+/* ---------- Masthead ---------- */
+.mcc-masthead {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 28px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  border-bottom: 1px solid var(--mcc-line);
+  background: var(--mcc-paper);
+}
+.mcc-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--mcc-ink); text-decoration: none; font-weight: 500;
+}
+.mcc-brand:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.mcc-moon { width: 18px; height: 18px; fill: var(--mcc-brass); }
+.mcc-motto { color: var(--mcc-leather); }
+.mcc-controls { margin-left: auto; display: inline-flex; gap: 8px; }
+.mcc-btn, .mcc-linkbtn {
+  font: inherit; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--mcc-ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--mcc-line); border-radius: 20px;
+  padding: 7px 12px; min-height: 32px;
+}
+.mcc-btn:hover { border-color: var(--mcc-ink); }
+.mcc-btn[aria-pressed="true"] { background: var(--mcc-ink); color: var(--mcc-paper); border-color: var(--mcc-ink); }
+.mcc-linkbtn { border: 0; padding: 0 0 0 6px; min-height: 0; text-decoration: underline; text-transform: none; letter-spacing: 0; font-style: normal; }
+
+/* Clear focus rings everywhere. */
+.mcc-btn:focus-visible, .mcc-linkbtn:focus-visible, .mcc-brand:focus-visible, .mcc-top:focus-visible,
+.mcc-footer a:focus-visible, #gooseverse-root a:focus-visible, #gooseverse-root button:focus-visible {
+  outline: 2px solid var(--mcc-brass); outline-offset: 2px;
+}
+
+/* ---------- Loading state ---------- */
+.mcc-loading {
+  padding: 96px 24px; text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px;
+  color: var(--mcc-leather);
+}
+.mcc-loading a { color: inherit; }
+.mcc-loading-moon {
+  display: block; width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%;
+  box-shadow: inset -8px 0 0 0 var(--mcc-brass);
+  animation: mcc-wax 2.4s ease-in-out infinite;
+}
+@keyframes mcc-wax {
+  0%, 100% { box-shadow: inset -8px 0 0 0 var(--mcc-brass); }
+  50% { box-shadow: inset 8px 0 0 0 var(--mcc-brass); }
+}
+.mcc-noscript { padding: 24px 28px; }
+
+/* ---------- Header: a soft tie-dye glow behind the title ---------- */
+#gooseverse-root .gv-header { overflow: hidden; isolation: isolate; }
+#gooseverse-root .gv-header::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: -40% -10% auto auto; width: min(560px, 80vw); aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(201,162,39,0.20) 31% 38%, transparent 39%),
+    conic-gradient(from 200deg, rgba(139,46,46,0.16), rgba(201,162,39,0.18), rgba(58,90,74,0.16), rgba(91,74,122,0.16), rgba(139,46,46,0.16));
+  filter: blur(36px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+html[data-theme="night"] #gooseverse-root .gv-header::before { opacity: 0.55; }
+#gooseverse-root .gv-subtitle { color: var(--mcc-soft); }
+#gooseverse-root .gv-stat-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Toolbar ---------- */
+#gooseverse-root .gv-toolbar {
+  background: color-mix(in srgb, var(--mcc-paper) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+#gooseverse-root .gv-search,
+#gooseverse-root .gv-field input,
+#gooseverse-root .gv-field textarea,
+#gooseverse-root .gv-field select {
+  background: var(--mcc-field); color: var(--mcc-ink);
+  font-size: 16px; /* stops phones zooming in on tap */
+}
+#gooseverse-root .gv-search::placeholder { color: var(--mcc-soft); opacity: 0.7; }
+#gooseverse-root .gv-tag-filter { min-height: 32px; }
+
+/* ---------- Cards ---------- */
+#gooseverse-root .gv-card {
+  background: var(--mcc-card);
+  border-radius: 3px;
+  transition: border-left-color .15s ease, box-shadow .2s ease, transform .2s ease;
+}
+#gooseverse-root .gv-card:hover { box-shadow: 0 2px 14px -6px rgba(15,14,12,0.25); }
+#gooseverse-root .gv-card.open { box-shadow: 0 4px 22px -10px rgba(15,14,12,0.35); }
+#gooseverse-root .gv-card-head { min-height: 48px; }
+#gooseverse-root .gv-card-meta { color: var(--mcc-soft); font-variant-numeric: tabular-nums; }
+#gooseverse-root .gv-notes {
+  color: var(--mcc-ink);
+  font-size: 15.5px; line-height: 1.68; max-width: 68ch;
+}
+#gooseverse-root .gv-empty, #gooseverse-root .gv-footer-note { color: var(--mcc-soft); }
+#gooseverse-root .gv-tagpill { background: color-mix(in srgb, var(--mcc-ink) 9%, transparent); }
+#gooseverse-root .gv-card[data-primary-tag="Sparse"],
+#gooseverse-root .gv-card[data-primary-tag="Thin"] { border-left-color: color-mix(in srgb, var(--mcc-ink) 25%, transparent); }
+
+/* Night tweaks for colours the build writes in directly. */
+html[data-theme="night"] #gooseverse-root .gv-card:hover,
+html[data-theme="night"] #gooseverse-root .gv-card.open { box-shadow: 0 4px 22px -10px rgba(0,0,0,0.8); }
+html[data-theme="night"] #gooseverse-root .gv-tagpill.t-pre-goose-origin { color: var(--mcc-brass); }
+html[data-theme="night"] #gooseverse-root .gv-notes[contenteditable="true"] { background: rgba(236,229,212,0.05); }
+html[data-theme="night"] #gooseverse-root .gv-notes[contenteditable="true"]:focus { background: var(--mcc-field); }
+html[data-theme="night"] #gooseverse-root .gv-add-btn { color: #15130F; }
+html[data-theme="night"] #gooseverse-root .gv-modal-overlay { background: rgba(0,0,0,0.65); }
+
+/* ---------- Reading mode: the public view hides the editing tools ---------- */
+html.mcc-reading #gooseverse-root .gv-card-actions,
+html.mcc-reading #gooseverse-root .gv-add-btn,
+html.mcc-reading #gooseverse-root .gv-footer-note { display: none !important; }
+html.mcc-reading #gooseverse-root .gv-notes { padding: 0; background: transparent; border: 0; }
+
+/* ---------- Footer and back to top ---------- */
+.mcc-footer {
+  max-width: 920px; margin: 0 auto; padding: 28px 28px 64px;
+  border-top: 1px solid var(--mcc-line);
+  font-size: 13.5px; line-height: 1.6; color: var(--mcc-soft);
+}
+.mcc-footer a { color: var(--mcc-ink); text-underline-offset: 3px; }
+.mcc-footer-small { font-size: 12.5px; font-style: italic; }
+.mcc-top {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--mcc-ink); background: var(--mcc-paper); color: var(--mcc-ink);
+  font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px -6px rgba(0,0,0,0.4);
+}
+.mcc-top[hidden] { display: none; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .mcc-masthead { padding: 10px 18px; gap: 8px 12px; }
+  .mcc-motto { display: none; }
+  #gooseverse-root .gv-toolbar { gap: 10px; }
+  /* One swipeable row of tag filters instead of a tall stack. */
+  #gooseverse-root .gv-toolbar {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #gooseverse-root .gv-toolbar::-webkit-scrollbar { display: none; }
+  #gooseverse-root .gv-toolbar .gv-search { flex: 0 0 auto; width: min(260px, 70vw); min-width: 0; }
+  #gooseverse-root .gv-tag-filter { flex: 0 0 auto; }
+  #gooseverse-root .gv-card-head { flex-wrap: wrap; row-gap: 6px; }
+  #gooseverse-root .gv-card-title { flex-basis: calc(100% - 30px); }
+  #gooseverse-root .gv-card-meta { white-space: normal; }
+  #gooseverse-root .gv-notes { font-size: 15.5px; }
+  .mcc-footer { padding: 24px 18px 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcc-loading-moon { animation: none; }
+  #gooseverse-root .gv-card { transition: none; }
+}
+
+/* ---------- Print: a clean field sheet ---------- */
+@media print {
+  .mcc-masthead, .mcc-top, .mcc-skip, #gooseverse-root .gv-toolbar,
+  #gooseverse-root .gv-card-actions, #gooseverse-root .gv-texture,
+  #gooseverse-root .gv-header::before, #gooseverse-root .gv-chevron { display: none !important; }
+  html, body, #gooseverse-root { background: #fff !important; color: #000 !important; }
+  #gooseverse-root .gv-card { break-inside: avoid; box-shadow: none !important; }
+  #gooseverse-root .gv-card-body { display: block !important; }
+}
